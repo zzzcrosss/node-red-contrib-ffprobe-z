@@ -1,0 +1,47 @@
+{
+  "name": "node-red-contrib-ffprobe-z",
+  "version": "1.0.0",
+  "description": "Node-RED node to analyze media files using ffprobe (FFmpeg). Returns detailed technical information about video, audio, subtitles, chapters and container.",
+  "keywords": [
+    "node-red",
+    "node-red-contrib",
+    "ffprobe",
+    "ffmpeg",
+    "media",
+    "video",
+    "audio",
+    "metadata",
+    "probe",
+    "media-info"
+  ],
+  "author": "zzzcrosss",
+  "license": "MIT",
+  "homepage": "https://github.com/yourusername/node-red-contrib-ffprobe-z",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/node-red-contrib-ffprobe-z.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/node-red-contrib-ffprobe-z/issues"
+  },
+  "node-red": {
+    "nodes": {
+      "ffprobe-z": "ffprobe-z.js"
+    }
+  },
+  "dependencies": {
+    "ffprobe-static": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=14",
+	"node-red": ">=3.0"
+
+  },
+  "files": [
+    "ffprobe-z.js",
+    "ffprobe-z.html",
+    "icons/",
+    "bin/",
+    "README.md"
+  ]
+}

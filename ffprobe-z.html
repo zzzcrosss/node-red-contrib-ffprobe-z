@@ -1,0 +1,112 @@
+<!-- REGISTRAZIONE DEL NODO -->
+<script type="text/javascript">
+RED.nodes.registerType('ffprobe-z', {
+    category: 'media',
+    color: '#007808',
+    defaults: {
+        name: { value: "" },
+        ffprobePath: { value: "" },
+        timeout: { value: 10000 }
+    },
+    inputs: 1,
+    outputs: 1,
+    icon: 'ffprobe.svg',
+    label: function () {
+        return this.name || "ffprobe";
+    }
+});
+</script>
+
+<!-- TEMPLATE UI DEL NODO -->
+<script type="text/html" data-template-name="ffprobe-z">
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-input-name">
+    </div>
+    <div class="form-row">
+        <label for="node-input-ffprobePath"><i class="fa fa-folder-open"></i> ffprobe path</label>
+        <input type="text" id="node-input-ffprobePath"
+               placeholder="e.g. /usr/bin/ffprobe or C:\\ffmpeg\\bin\\ffprobe.exe">
+    </div>
+    <div class="form-row">
+        <label for="node-input-timeout"><i class="fa fa-clock-o"></i> Timeout (ms)</label>
+        <input type="number" id="node-input-timeout" min="1000" step="1000">
+    </div>
+</script>
+
+<!-- HELP TAB - ENGLISH -->
+<script type="text/html" data-help-name="ffprobe-z">
+    <h3>ffprobe-z</h3>
+    <p>
+        This node uses <b>ffprobe</b> (part of the FFmpeg suite) to analyze media files 
+        and extract detailed technical information about the container, video, audio, 
+        subtitle streams, chapters, and more.
+    </p>
+
+    <h3>Input</h3>
+    <p>The node accepts the media file path in one of the following:</p>
+    <ul>
+        <li><code>msg.payload.path</code></li>
+        <li><code>msg.payload.filePath</code></li>
+        <li><code>msg.payload</code> (as a string)</li>
+    </ul>
+
+    <h3>Configuration</h3>
+    <dl>
+        <dt><b>Name</b></dt>
+        <dd>Custom label for the node.</dd>
+        <dt><b>ffprobe path</b></dt>
+        <dd>Full path to the <code>ffprobe</code> executable.<br>
+            Leave empty to use the system ffprobe or the version bundled in the node's <code>bin</code> folder.</dd>
+        <dt><b>Timeout (ms)</b></dt>
+        <dd>Maximum time allowed for the ffprobe process to run (default: 10 seconds).</dd>
+    </dl>
+
+    <h3>Output</h3>
+    <ul>
+        <li><code>msg.ffprobe</code> — Complete JSON object returned by ffprobe</li>
+        <li><code>msg.payload</code> — Processing status and metadata</li>
+    </ul>
+
+    <h4>Example <code>msg.ffprobe</code> structure</h4>
+    <pre>{
+  "streams": [ ... ],
+  "format": {
+    "duration": "120.5",
+    "bit_rate": "5000000",
+    "size": "123456789"
+  }
+}</pre>
+
+    <h3>Custom ffprobe Arguments</h3>
+    <p>You can override all arguments by passing an array in:</p>
+    <pre>msg.payload.args</pre>
+    <p>Example:</p>
+    <pre>msg.payload.args = [
+  "-v", "quiet",
+  "-print_format", "json",
+  "-show_format",
+  "-show_streams",
+  "-show_chapters",
+  "/path/to/file.mp4"
+];</pre>
+
+    <h3>Error Handling</h3>
+    <p>If an error occurs:</p>
+    <ul>
+        <li><code>msg.payload.processingSuccess</code> will be <code>false</code></li>
+        <li><code>msg.payload.error</code> will contain the error description</li>
+    </ul>
+
+    <h3>Notes</h3>
+    <ul>
+        <li>The original media file is never modified</li>
+        <li>Supports Windows, Linux and macOS</li>
+        <li>Works with local paths and Windows UNC paths</li>
+        <li>Ideal for media quality control, validation and automation workflows</li>
+    </ul>
+
+    <h3>Usage Example</h3>
+    <p>Connect an <b>Inject</b> node that sets <code>msg.payload.path</code> to the file path, 
+    then connect it to the <b>ffprobe-z</b> node and finally to a <b>Debug</b> node.</p>
+</script>
